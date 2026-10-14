@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: #fff8f0;
+  cursor: none;
+}
+
+@media (max-width: 768px), (hover: none) {
+  body {
+    cursor: auto;
+  }
+}
+
+::selection {
+  background: #c9a7e0;
+  color: #fff8f0;
+}
+
+/* Aurora backgrounds ------------------------------------------------ */
+.aurora-dark {
+  background: radial-gradient(circle at 20% 20%, #2d1450 0%, transparent 55%),
+    radial-gradient(circle at 80% 30%, #4a1942 0%, transparent 55%),
+    radial-gradient(circle at 50% 80%, #1a0b2e 0%, transparent 60%),
+    linear-gradient(135deg, #0d0221, #1a0b2e 45%, #23083f 100%);
+  background-size: 200% 200%;
+  animation: auroraShift 20s ease infinite;
+}
+
+.aurora-light {
+  background: radial-gradient(circle at 15% 15%, rgba(244, 201, 201, 0.55) 0%, transparent 50%),
+    radial-gradient(circle at 85% 25%, rgba(201, 167, 224, 0.5) 0%, transparent 55%),
+    radial-gradient(circle at 30% 85%, rgba(240, 201, 135, 0.35) 0%, transparent 55%),
+    radial-gradient(circle at 90% 90%, rgba(168, 216, 234, 0.4) 0%, transparent 55%),
+    linear-gradient(160deg, #fff8f0 0%, #fdf1ee 50%, #fff8f0 100%);
+  background-size: 220% 220%;
+  animation: auroraShift 24s ease infinite;
+}
+
+@keyframes auroraShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Glassmorphism ------------------------------------------------------ */
+.glass {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-dark {
+  background: rgba(20, 8, 40, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gradient-border {
+  position: relative;
+  border-radius: 1.5rem;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, #f4c9c9, #c9a7e0, #f0c987);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Glow utilities ------------------------------------------------------ */
+.glow-gold {
+  box-shadow: 0 0 40px rgba(240, 201, 135, 0.45), 0 0 90px rgba(240, 201, 135, 0.2);
+}
+
+.glow-lilac {
+  box-shadow: 0 0 40px rgba(201, 167, 224, 0.4), 0 0 90px rgba(201, 167, 224, 0.18);
+}
+
+.text-glow {
+  text-shadow: 0 0 30px rgba(240, 201, 135, 0.6);
+}
+
+/* Scrollbar ------------------------------------------------------------ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#c9a7e0, #f4c9c9);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
